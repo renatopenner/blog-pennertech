@@ -1,24 +1,28 @@
-# Penner Tech — Blog Tech & IA (`blog.pennertech.com.br`)
+# Penner Tech — Blog Tech, TI & IA (`blog.pennertech.com.br`)
 
-Portal editorial de Tecnologia, Inteligência Artificial, Prompts e Hardware da **Penner Tech**, criado de forma independente da loja (`loja.pennertech.com.br`) para captação de tráfego orgânico no Google Search Console e redirecionamento para o ecossistema Penner Tech.
+Portal editorial independente de **TI em geral (Windows, Hardware, Notebooks, SSDs, Carregadores GaN), Ciência/Inovação e Inteligência Artificial**, criado sem alterar a loja (`loja.pennertech.com.br`) para captação de tráfego orgânico no Google Search Console e direcionamento ao ecossistema Penner Tech.
 
-## Origem e Layout (Google Stitch)
-- Layout gerado via **Google Stitch MCP** (`https://stitch.googleapis.com/mcp`)
-- Projeto Stitch ID: `12722593062974822944` (`Penner Tech - Blog Tech e IA 2027`)
-- Telas base: Hub editorial (`e8a6f434af1d48699e663fcefc4a2f11`) e Página de Artigo/Tabela
+## Produção & Verificação (15/12/2026)
+- **URL oficial:** https://blog.pennertech.com.br/ (`Enforce HTTPS` ativo, certificado Let's Encrypt válido até `2027-03-15`)
+- **Cloudflare DNS:** `CNAME` `blog` → `renatopenner.github.io` (`DNS only`)
+- **Google Search Console:** propriedade verificada, Service Account `search-console-api@youtube-videos-512323.iam.gserviceaccount.com` com permissão **Total** (`siteFullUser`), `sitemap.xml` **Processado** com **19 URLs**, `0` erros e `0` avisos.
+- **Layout:** Google Stitch MCP (Projeto ID `12722593062974822944`)
+- **Documentação central:** `renatopenner/pennertech-mecanismos` → `sites-loja/seo-organico-penner-tech/PROCEDIMENTO.md`
 
-## Estratégia SEO aplicada (baseada no caso de sucesso Dra. Larissa Naves)
-1. **Saneamento técnico:** `.nojekyll`, `404.html` honesto (sem redirecionamento JS), `sitemap.xml` com `lastmod` real (`2026-12-15`), `canonical`, Open Graph e Schema JSON-LD (`Blog`, `Article`, `FAQPage`, `WebApplication`, `BreadcrumbList`).
-2. **Ferramenta interativa gratuita:** `calculadora-pc-ia-local.html` (Simulador de PC/Notebook para IA Local) ligada diretamente aos produtos da `loja.pennertech.com.br`.
-3. **Artigos de alta busca Brasil (2026/2027):**
-   - `ia-para-criar-videos-de-graca-2027.html`
-   - `chatgpt-vs-claude-vs-gemini-2027.html`
-   - `prompts-ia-para-fotos-profissionais-2027.html`
-   - `melhor-notebook-para-ia-e-programacao-2027.html`
-4. **Ecossistema integrado:** links no cabeçalho, CTAs e rodapé para `loja.pennertech.com.br`, `baixa.pennertech.com.br`, `viagens.pennertech.com.br`, `baixatube.pennertech.com.br`, YouTube e Instagram.
-
-## DNS e Google Search Console
-- **CNAME no Registro.br:** `blog` → `renatopenner.github.io`
-- **GitHub Pages:** Custom domain `blog.pennertech.com.br` + `Enforce HTTPS`
-- **Verificação GSC:** arquivo `google32b3f3ac7a9d7e24.html` já incluído na raiz do repositório.
-- **Sitemap:** `https://blog.pennertech.com.br/sitemap.xml`
+## Conteúdo publicado (19 URLs)
+- **Hub:** `index.html`
+- **5 Ferramentas Gratuitas:** `calculadora-pc-ia-local.html`, `calculadora-fonte-pc-watts-2027.html`, `gerador-prompts-ia-2027.html`, `calculadora-custo-api-ia-2027.html`, `comparador-gpus-rtx-ia-2027.html`
+- **13 Guias (TI Geral, Ciência e IA):**
+  - `microchips-sob-a-pele-rfid-nfc-2027.html`
+  - `como-deixar-windows-11-mais-rapido-sem-formatar-2027.html`
+  - `notebook-para-trabalho-e-faculdade-custo-beneficio-2027.html`
+  - `carregador-gan-usb-c-vale-a-pena-notebook-celular-2027.html`
+  - `como-clonar-hd-para-ssd-sem-perder-arquivos-2027.html`
+  - `ia-para-criar-videos-de-graca-2027.html`
+  - `chatgpt-vs-claude-vs-gemini-2027.html`
+  - `prompts-ia-para-fotos-profissionais-2027.html`
+  - `melhor-notebook-para-ia-e-programacao-2027.html`
+  - `como-rodar-ia-local-notebook-8gb-vram-2027.html`
+  - `notebooklm-como-usar-para-estudos-e-concursos-2027.html`
+  - `melhor-ssd-nvme-para-notebook-2027.html`
+  - `ia-para-fazer-slides-e-apresentacoes-gratis-2027.html`
