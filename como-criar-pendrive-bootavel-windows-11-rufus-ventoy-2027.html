@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('pt_blog_tema');
+    if (t === 'escuro') document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --c-surface: #faf8ff;
+    --c-surface-dim: #d2d9f4;
+    --c-surface-container-lowest: #ffffff;
+    --c-surface-container-low: #f2f3ff;
+    --c-surface-container: #eaedff;
+    --c-surface-container-high: #e2e7ff;
+    --c-surface-container-highest: #dae2fd;
+    --c-on-surface: #131b2e;
+    --c-on-background: #131b2e;
+    --c-on-surface-variant: #3f4850;
+    --c-outline: #707881;
+    --c-outline-variant: #bfc7d2;
+    --c-primary: #006194;
+    --c-primary-container: #007bb9;
+    --c-on-primary: #ffffff;
+    --c-on-primary-container: #fdfcff;
+  }
+  html:not(.dark) .rounded-xl.bg-surface-container {
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+  }
+  html.dark {
+    --c-surface: #0d1322;
+    --c-surface-dim: #0d1322;
+    --c-surface-container-lowest: #080e1d;
+    --c-surface-container-low: #151b2b;
+    --c-surface-container: #191f2f;
+    --c-surface-container-high: #242a3a;
+    --c-surface-container-highest: #2f3445;
+    --c-on-surface: #dde2f8;
+    --c-on-background: #dde2f8;
+    --c-on-surface-variant: #bdc8d1;
+    --c-outline: #87929a;
+    --c-outline-variant: #3e484f;
+    --c-primary: #8ed5ff;
+    --c-primary-container: #38bdf8;
+    --c-on-primary: #00354a;
+    --c-on-primary-container: #004965;
+  }
+</style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<title>Como Criar Pendrive Bootável do Windows 11 (Rufus, Media Creation Tool e Ventoy) em 2027 — Blog Penner Tech</title>
+<meta name="description" content="Passo a passo completo para criar pendrive bootável do Windows 11 com ISO oficial da Microsoft usando Rufus, Media Creation Tool ou Ventoy, incluindo GPT/UEFI e teclas de boot."/>
+<link rel="canonical" href="https://blog.pennertech.com.br/como-criar-pendrive-bootavel-windows-11-rufus-ventoy-2027.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Como Criar Pendrive Bootável do Windows 11 (Rufus, Media Creation Tool e Ventoy) em 2027"/>
+<meta property="og:description" content="Passo a passo completo para criar pendrive bootável do Windows 11 com ISO oficial da Microsoft usando Rufus, Media Creation Tool ou Ventoy, incluindo GPT/UEFI e teclas de boot."/>
+<meta property="og:url" content="https://blog.pennertech.com.br/como-criar-pendrive-bootavel-windows-11-rufus-ventoy-2027.html"/>
+<meta property="og:image" content="https://blog.pennertech.com.br/img/guia-pendrive-bootavel-win11.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Como Criar Pendrive Bootável do Windows 11 (Rufus, Media Creation Tool e Ventoy) em 2027"/>
+<meta name="twitter:description" content="Passo a passo completo para criar pendrive bootável do Windows 11 com ISO oficial da Microsoft usando Rufus, Media Creation Tool ou Ventoy, incluindo GPT/UEFI e teclas de boot."/>
+<meta name="twitter:image" content="https://blog.pennertech.com.br/img/guia-pendrive-bootavel-win11.png"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Como Criar Pendrive Bootável do Windows 11 (Rufus, Media Creation Tool e Ventoy) em 2027", "description": "Passo a passo completo para criar pendrive bootável do Windows 11 com ISO oficial da Microsoft usando Rufus, Media Creation Tool ou Ventoy, incluindo GPT/UEFI e teclas de boot.", "image": "https://blog.pennertech.com.br/img/guia-pendrive-bootavel-win11.png", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Renato Penner"}, "publisher": {"@type": "Organization", "name": "Penner Tech"}}</script>
+<link rel="icon" type="image/png" sizes="64x64" href="https://loja.pennertech.com.br/img/favicon-64.png?v=9fb83174"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#653e00",
+            "inverse-surface": "#dde2f8",
+            "on-tertiary-fixed": "#2a1700",
+            "secondary-fixed": "#d8e3fb",
+            "surface-tint": "#7bd0ff",
+            "tertiary-fixed": "#ffddb8",
+            "on-secondary-fixed-variant": "#3c475a",
+            "surface-dim": "var(--c-surface-dim)",
+            "inverse-on-surface": "#2a3040",
+            "error": "#ffb4ab",
+            "primary-fixed": "#c4e7ff",
+            "surface-container-high": "var(--c-surface-container-high)",
+            "primary": "var(--c-primary)",
+            "secondary-container": "#3e495d",
+            "on-secondary-fixed": "#111c2d",
+            "primary-container": "var(--c-primary-container)",
+            "on-background": "var(--c-on-background)",
+            "on-primary-container": "var(--c-on-primary-container)",
+            "tertiary": "#ffc176",
+            "secondary": "#bcc7de",
+            "outline-variant": "var(--c-outline-variant)",
+            "on-surface": "var(--c-on-surface)",
+            "outline": "var(--c-outline)",
+            "on-primary-fixed-variant": "#004c69",
+            "tertiary-fixed-dim": "#ffb960",
+            "primary-fixed-dim": "#7bd0ff",
+            "surface-container-low": "var(--c-surface-container-low)",
+            "on-primary": "var(--c-on-primary)",
+            "surface": "var(--c-surface)",
+            "background": "var(--c-surface)",
+            "on-surface-variant": "var(--c-on-surface-variant)",
+            "on-primary-fixed": "#001e2c",
+            "on-error-container": "#ffdad6",
+            "on-secondary": "#263143",
+            "surface-container-highest": "var(--c-surface-container-highest)",
+            "inverse-primary": "#00668a",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#bcc7de",
+            "error-container": "#93000a",
+            "surface-container": "var(--c-surface-container)",
+            "on-tertiary-container": "#613b00",
+            "surface-variant": "#2f3445",
+            "surface-container-lowest": "var(--c-surface-container-lowest)",
+            "on-tertiary": "#472a00",
+            "surface-bright": "#33394a",
+            "tertiary-container": "#f1a02b",
+            "on-secondary-container": "#aeb9d0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.025em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<script>
+(function(){var ID='G-T3M72SC18N',c=false;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};function load(){if(c)return;c=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('consent','update',{analytics_storage:'granted'});gtag('config',ID,{anonymize_ip:true});}window.__ga4Carrega=load;try{if(localStorage.getItem('consent')==='ok')load();}catch(e){}})();
+</script>
+<script>
+(function(){var EPS=['https://baixa.duckdns.org:8095/monitor/api/web-analytics/hit','https://pennerflix.duckdns.org:8095/monitor/api/web-analytics/hit','https://pennerserver2.tail69feb4.ts.net/monitor/api/web-analytics/hit'];function hit(t){var b=JSON.stringify({site:'blog',type:t||'pageview',path:location.pathname||'/',ref:document.referrer||'',target:'',label:''});for(var i=0;i<EPS.length;i++){try{if(navigator.sendBeacon){navigator.sendBeacon(EPS[i],b);return;}fetch(EPS[i],{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b,keepalive:true});return;}catch(e){}}}if(document.readyState==='complete')hit('pageview');else window.addEventListener('load',function(){hit('pageview');});})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Como Deixar o Windows 11 Mais Rápido Sem Formatar em 2027 (Checklist de TI) | Penner Tech", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Person", "name": "Renato Penner", "url": "https://loja.pennertech.com.br/sobre.html"}, "publisher": {"@type": "Organization", "name": "Penner Tech", "url": "https://loja.pennertech.com.br/"}, "mainEntityOfPage": "https://blog.pennertech.com.br/como-deixar-windows-11-mais-rapido-sem-formatar-2027.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Blog Tech & IA", "item": "https://blog.pennertech.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Windows & Manutenção · 2027", "item": "https://blog.pennertech.com.br/como-deixar-windows-11-mais-rapido-sem-formatar-2027.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Programas 'otimizadores de registro' valem a pena?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Na maioria das vezes não trazem ganho real e ainda podem quebrar serviços do sistema ou instalar extensões indesejadas."}}, {"@type": "Question", "name": "Quanto de espaço livre o SSD precisa para não ficar lento?", "acceptedAnswer": {"@type": "Answer", "text": "Mantenha pelo menos 15% a 20% do SSD livre para que o controlador e o TRIM mantenham a velocidade de gravação."}}]}</script>
+</head><header class="sticky top-0 w-full z-50 bg-surface-container-low/85 backdrop-blur-md border-b border-outline-variant/40">
+  <div class="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-8 h-16">
+    <a class="font-headline-md text-headline-md text-on-surface tracking-tight font-bold flex items-center gap-2.5" href="/">
+      <span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></span>
+      <span>Penner Tech <span class="text-primary font-normal text-sm">Blog</span></span>
+    </a>
+    <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-6">
+      <a class="text-primary font-label-lg text-label-lg hover:text-on-surface transition-colors" href="/">Blog Tech &amp; IA</a>
+      <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface transition-colors" href="/#ferramentas">Ferramentas</a>
+      <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech ↗</a>
+      <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa ↗</a>
+      <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens ↗</a>
+      <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="https://www.youtube.com/@renatopenner" target="_blank" rel="noopener">YouTube ↗</a>
+    </nav>
+    <div class="flex items-center gap-2"><button id="btn-tema" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-outline-variant bg-surface-container-high text-on-surface hover:border-primary transition-colors text-base cursor-pointer">🌙</button><button aria-label="Abrir menu" class="md:hidden text-on-surface-variant hover:text-on-surface p-2 rounded-lg" id="mobile-menu-btn" type="button">
+      <span class="material-symbols-outlined">menu</span>
+    </button></div>
+  </div>
+  <div class="hidden md:hidden bg-surface-container-low/95 backdrop-blur-md px-6 pb-6 pt-2 border-t border-outline-variant/40" id="mobile-menu">
+    <nav class="flex flex-col gap-3">
+      <a class="text-primary font-label-lg py-1" href="/">Blog Tech &amp; IA</a>
+      <a class="text-on-surface-variant hover:text-on-surface font-label-lg py-1" href="/#ferramentas">Ferramentas Gratuitas</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech ↗</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa ↗</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens ↗</a>
+      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">BaixaTube ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="flex-1 max-w-4xl w-full mx-auto px-6 md:px-8 py-10">
+  <div class="text-xs text-on-surface-variant mb-4">
+    <a href="/" class="text-primary hover:underline">Blog Tech &amp; IA</a> <span class="mx-1.5">›</span> <span>Windows & Manutenção · 2027</span>
+  </div>
+  <span class="inline-block px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-label-sm text-primary mb-4">Windows & Manutenção · 2027</span>
+  <h1 class="font-display-lg-mobile md:font-display-lg text-on-surface mb-4">Como Criar Pendrive Bootável do Windows 11 (Rufus, Media Creation Tool e Ventoy) em 2027</h1>
+  <div class="flex flex-wrap items-center gap-3 text-sm text-on-surface-variant mb-8">
+    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-bold text-xs">RP</span>
+    <span>Por <strong class="text-on-surface">Renato Penner</strong> · Engenheiro da Computação</span>
+    <span>·</span>
+    <span>Atualizado em 16/12/2026</span>
+  </div>
+  <div class="aspect-video w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low mb-8"><img src="/img/guia-pendrive-bootavel-win11.png" alt="Como Criar Pendrive Bootável do Windows 11 (Rufus, Media Creation Tool e Ventoy) em 2027" class="w-full h-full object-cover"/></div>
+  <div class="space-y-8 text-on-surface-variant font-body-md leading-relaxed">
+
+    <p>Ter um <strong>pendrive bootável do Windows 11</strong> sempre pronto salva horas em formatações limpas, troca de SSD NVMe ou recuperação de sistema corrompido. Em 2027, existem três métodos principais e confiáveis — todos gratuitos e usando a <strong>ISO oficial da Microsoft</strong>.</p>
+    <div class="overflow-x-auto rounded-xl border border-outline-variant bg-surface-container">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-surface-container-high text-on-surface">
+          <tr><th class="p-3.5">Método</th><th class="p-3.5">Melhor para</th><th class="p-3.5">Diferencial</th></tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant">
+          <tr><td class="p-3.5 font-semibold text-on-surface">Media Creation Tool</td><td class="p-3.5">Iniciantes e PCs compatíveis</td><td class="p-3.5">Baixa a ISO e grava o pendrive automaticamente</td></tr>
+          <tr><td class="p-3.5 font-semibold text-on-surface">Rufus</td><td class="p-3.5">Técnicos e controle total</td><td class="p-3.5">Permite pular conta Microsoft e checagem de TPM/CPU antiga</td></tr>
+          <tr><td class="p-3.5 font-semibold text-on-surface">Ventoy</td><td class="p-3.5">Múltiplos sistemas no mesmo USB</td><td class="p-3.5">Basta copiar várias ISOs (Windows + Linux) para o pendrive</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <section class="space-y-3">
+      <h2 class="font-headline-md text-on-surface">1. Requisitos antes de começar</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Pendrive de 8 GB ou mais</strong> (preferência USB 3.0/3.2 para gravação e instalação 4× mais rápidas).</li>
+        <li><strong>Backup completo</strong> do pendrive: Rufus e Media Creation Tool apagam todos os arquivos da unidade.</li>
+        <li><strong>ISO oficial do Windows 11</strong> baixada diretamente do site da Microsoft (<code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">microsoft.com/software-download/windows11</code>).</li>
+      </ul>
+    </section>
+    <section class="space-y-3">
+      <h2 class="font-headline-md text-on-surface">2. Método Rufus (mais rápido e flexível)</h2>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li>Baixe a versão portátil do <strong>Rufus</strong> (sempre pelo site oficial <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">rufus.ie</code>).</li>
+        <li>Em <strong>Dispositivo</strong>, selecione seu pendrive. Em <strong>Seleção de boot</strong>, clique em <strong>Selecionar</strong> e aponte para a ISO do Windows 11.</li>
+        <li>Em <strong>Esquema de partição</strong>, escolha <strong>GPT</strong> (para placas-mãe UEFI modernas) e <strong>Sistema de destino: UEFI</strong>. Só use MBR se for um PC legado sem UEFI.</li>
+        <li>Clique em <strong>Iniciar</strong>. Na janela de personalização, você pode marcar a opção para criar conta local sem internet ou remover a exigência de TPM 2.0 em máquinas mais antigas.</li>
+      </ol>
+    </section>
+    <section class="space-y-3">
+      <h2 class="font-headline-md text-on-surface">3. Método Ventoy (vários sistemas em um pendrive)</h2>
+      <p>Se você trabalha com manutenção ou gosta de testar distros Linux junto com o Windows, o <strong>Ventoy</strong> instala um gerenciador de boot no pendrive uma única vez. Depois, basta arrastar e colar arquivos <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">.iso</code> (Windows 11, Ubuntu, Hirens Boot) como se fosse um pendrive comum — e escolher qual iniciar na tela azul do Ventoy.</p>
+    </section>
+    <section class="space-y-3">
+      <h2 class="font-headline-md text-on-surface">4. Teclas de Boot Menu por fabricante</h2>
+      <p>Ligue o computador com o pendrive espetado e pressione repetidamente a tecla de <strong>Boot Menu</strong> da sua marca: <strong>Dell / Lenovo</strong> (<code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">F12</code>), <strong>ASUS / Acer</strong> (<code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">F8</code> ou <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">F12</code>), <strong>HP</strong> (<code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">F9</code> ou <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">Esc</code>), <strong>Samsung</strong> (<code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">F10</code> ou <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">Esc</code>).</p>
+    </section>
+    <section class="rounded-xl bg-surface-container-low border border-outline-variant p-6 space-y-3">
+      <h2 class="font-headline-md text-on-surface">Perguntas Frequentes</h2>
+      <details class="rounded-lg bg-surface-container border border-outline-variant p-4">
+        <summary class="font-semibold text-on-surface cursor-pointer">Devo escolher GPT ou MBR no Rufus?</summary>
+        <p class="text-sm text-on-surface-variant mt-2">Para praticamente todo PC e notebook fabricado nos últimos 10 anos, use <strong>GPT + UEFI (não CSM)</strong>. Ele suporta SSDs acima de 2 TB e inicialização segura.</p>
+      </details>
+      <details class="rounded-lg bg-surface-container border border-outline-variant p-4">
+        <summary class="font-semibold text-on-surface cursor-pointer">Posso continuar usando o pendrive para arquivos depois?</summary>
+        <p class="text-sm text-on-surface-variant mt-2">Sim, especialmente no Ventoy, onde o espaço livre continua funcionando normalmente para seus arquivos pessoais.</p>
+      </details>
+    </section>
+  </div>
+</main>
+<footer class="w-full bg-surface-container-lowest mt-14 border-t border-outline-variant/40">
+  <div class="max-w-7xl mx-auto px-6 md:px-8 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+    <div class="flex flex-col gap-1.5">
+      <a class="font-headline-sm text-headline-sm text-on-surface font-bold" href="/">Penner Tech — Blog Tech &amp; IA</a>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Por Renato Penner · Engenheiro da Computação. Links de loja possuem transparência de afiliado.</p>
+    </div>
+    <nav aria-label="Ecossistema Penner Tech" class="flex flex-wrap items-center gap-5 text-sm font-medium">
+      <a class="text-primary hover:text-on-surface transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://loja.pennertech.com.br/notebooks.html" target="_blank" rel="noopener">Notebooks</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://loja.pennertech.com.br/ssd.html" target="_blank" rel="noopener">SSDs</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">BaixaTube</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.youtube.com/@renatopenner" target="_blank" rel="noopener">YouTube</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.instagram.com/pennerrenato/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+<script>
+  const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu');
+  if (mb && mm) mb.addEventListener('click', () => mm.classList.toggle('hidden'));
+</script>
+<script>
+(function(){
+  var btn = document.getElementById('btn-tema');
+  if (!btn) return;
+  function syncIcon() {
+    var isDark = document.documentElement.classList.contains('dark');
+    btn.textContent = isDark ? '☀️' : '🌙';
+    btn.title = isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro';
+  }
+  btn.addEventListener('click', function() {
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('pt_blog_tema', isDark ? 'escuro' : 'claro'); } catch (e) {}
+    syncIcon();
+  });
+  syncIcon();
+})();
+</script>
+</body></html>

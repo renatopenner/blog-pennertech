@@ -179,302 +179,270 @@
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Blog Penner Tech — TI, Hardware e IA","url":"https://blog.pennertech.com.br/","description":"Guias práticos e ferramentas gratuitas de TI, hardware, Windows, redes e IA.","publisher":{"@type":"Person","name":"Renato Penner","url":"https://loja.pennertech.com.br/sobre.html"}}</script>
 </head>
-<body class="bg-surface text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
-<header class="sticky top-0 w-full z-50 bg-surface-container-low/85 backdrop-blur-md border-b border-outline-variant/40">
-  <div class="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-8 h-16">
-    <a class="font-headline-md text-headline-md text-on-surface tracking-tight font-bold flex items-center gap-2.5" href="/">
-      <span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></span>
-      <span>Penner Tech <span class="text-primary font-normal text-sm">Blog</span></span>
-    </a>
-    <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-6">
-      <a class="text-primary font-label-lg text-label-lg hover:text-on-surface transition-colors" href="/">Blog Tech &amp; IA</a>
-      <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface transition-colors" href="/#ferramentas">Ferramentas</a>
-      <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech ↗</a>
-      <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa ↗</a>
-      <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens ↗</a>
-      <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="https://www.youtube.com/@renatopenner" target="_blank" rel="noopener">YouTube ↗</a>
-    </nav>
-    <div class="flex items-center gap-2"><button id="btn-tema" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-outline-variant bg-surface-container-high text-on-surface hover:border-primary transition-colors text-base cursor-pointer">🌙</button><button aria-label="Abrir menu" class="md:hidden text-on-surface-variant hover:text-on-surface p-2 rounded-lg" id="mobile-menu-btn" type="button">
-      <span class="material-symbols-outlined">menu</span>
-    </button></div>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+<!-- 1. Header Fixo Limpo -->
+<header class="sticky top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-6">
+      <a class="flex items-center gap-2.5 shrink-0" href="/">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary-container text-on-primary-container font-bold text-xs">PT</span>
+        <span class="font-bold text-lg text-on-surface tracking-tight">Penner Tech <span class="text-primary">Blog</span></span>
+      </a>
+      <nav aria-label="Menu principal" class="hidden lg:flex items-center gap-5 text-sm font-semibold">
+        <a class="text-primary border-b-2 border-primary pb-0.5" href="/">Início</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#ferramentas">Ferramentas</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#cat-windows">Windows</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#cat-ia">IA &amp; Prompts</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="#cat-hardware">Hardware</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://noticias.pennertech.com.br/" target="_blank" rel="noopener">Notícias ↗</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja ↗</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-2.5">
+      <div class="relative hidden sm:block w-48 md:w-60">
+        <input id="blog-search" type="search" placeholder="Buscar guias..." class="w-full pl-3 pr-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary"/>
+      </div>
+      <button id="btn-tema" type="button" class="px-2.5 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-sm text-on-surface hover:border-primary transition-colors" title="Alternar tema">🌙</button>
+      <button id="mobile-menu-btn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-outline-variant text-sm font-bold text-on-surface" aria-label="Abrir menu">☰</button>
+    </div>
   </div>
-  <div class="hidden md:hidden bg-surface-container-low/95 backdrop-blur-md px-6 pb-6 pt-2 border-t border-outline-variant/40" id="mobile-menu">
-    <nav class="flex flex-col gap-3">
-      <a class="text-primary font-label-lg py-1" href="/">Blog Tech &amp; IA</a>
-      <a class="text-on-surface-variant hover:text-on-surface font-label-lg py-1" href="/#ferramentas">Ferramentas Gratuitas</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech ↗</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa ↗</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens ↗</a>
-      <a class="text-on-surface-variant hover:text-primary font-label-lg py-1" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">BaixaTube ↗</a>
-    </nav>
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant bg-surface-container-lowest px-4 py-3 space-y-2 text-sm font-semibold">
+    <input id="mobile-blog-search" type="search" placeholder="Buscar guias..." class="w-full px-3 py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-sm text-on-surface placeholder:text-on-surface-variant mb-2"/>
+    <a class="block py-1 text-primary" href="/">Início</a>
+    <a class="block py-1 text-on-surface-variant" href="#ferramentas">Ferramentas Gratuitas</a>
+    <a class="block py-1 text-on-surface-variant" href="#cat-windows">Windows &amp; Manutenção</a>
+    <a class="block py-1 text-on-surface-variant" href="#cat-ia">Inteligência Artificial</a>
+    <a class="block py-1 text-on-surface-variant" href="#cat-hardware">Hardware &amp; SSDs</a>
+    <a class="block py-1 text-on-surface-variant" href="https://noticias.pennertech.com.br/" target="_blank" rel="noopener">Portal de Notícias ↗</a>
+    <a class="block py-1 text-on-surface-variant" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja Penner Tech ↗</a>
   </div>
 </header>
-<main class="flex-1">
-  <section class="relative overflow-hidden pt-12 pb-8 md:pt-16 md:pb-10">
-    <div class="max-w-7xl mx-auto px-6 md:px-8">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant mb-6">
-          <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
-          <span class="font-label-sm text-label-sm text-primary">TECNOLOGIA, HARDWARE &amp; IA 2027</span>
-        </div>
-        <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-6">
-          Guias práticos de TI, Hardware e IA
-        </h1>
-        <p class="font-body-md text-body-md md:font-body-lg md:text-body-lg text-on-surface-variant max-w-2xl mb-6">
-          Ferramentas gratuitas, manutenção de PC e Windows, upgrades de SSD, carregadores, notebooks e Inteligência Artificial — ligados à <a href="https://loja.pennertech.com.br/" class="text-primary underline" target="_blank" rel="noopener">Loja Penner Tech</a> e ao <a href="https://baixa.pennertech.com.br/" class="text-primary underline" target="_blank" rel="noopener">Baixa Certa</a>.
-        </p>
-      </div>
+
+<main class="max-w-7xl mx-auto px-4 md:px-6 py-8 space-y-12 flex-1 w-full">
+  <!-- Resultados de busca -->
+  <section id="search-results-section" class="hidden space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-bold text-on-surface">Resultados da busca</h2>
+      <button type="button" onclick="document.getElementById('blog-search').value='';applySearch('');" class="text-sm font-semibold text-primary hover:underline">Limpar</button>
+    </div>
+    <div id="search-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- 2. Hero Compacto -->
+  <section class="rounded-2xl bg-surface-container-low border border-outline-variant p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="space-y-2 max-w-2xl">
+      <span class="inline-block px-2.5 py-0.5 rounded-md bg-surface-container text-primary text-xs font-bold uppercase tracking-wider">Penner Tech · Guias &amp; Tutoriais</span>
+      <h1 class="text-2xl md:text-3xl font-extrabold text-on-surface leading-tight">Guias práticos de TI, Windows, Hardware e Inteligência Artificial</h1>
+      <p class="text-sm md:text-base text-on-surface-variant">Tutoriais diretos ao ponto para deixar o PC mais rápido, criar pendrive bootável, escolher hardware sem erro e usar IA no trabalho e nos estudos.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 shrink-0">
+      <a href="#ultimos-guias" class="px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-semibold text-sm hover:opacity-90">Explorar Guias</a>
+      <a href="#ferramentas" class="px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-semibold text-sm hover:border-primary">Ferramentas Gratuitas</a>
     </div>
   </section>
 
-  <section class="py-4" id="ferramentas">
-    <div class="max-w-7xl mx-auto px-6 md:px-8">
-      <div class="flex items-center justify-between mb-5">
-        <h2 class="font-headline-sm text-headline-sm md:font-headline-md text-on-surface">Ferramentas Gratuitas de TI &amp; IA</h2>
-        <span class="font-label-md text-primary hidden sm:inline-block">5 ferramentas</span>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <a href="/calculadora-pc-ia-local.html" class="rounded-xl bg-surface-container border border-outline-variant p-5 hover:border-primary/60 transition-colors flex flex-col justify-between gap-3"><div><span class="inline-block px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-primary mb-3">Hardware IA</span><h3 class="font-headline-sm text-base text-on-surface mb-1.5">Simulador: Qual PC ou Notebook Roda IA Local em 2027?</h3><p class="text-xs text-on-surface-variant">VRAM (RTX), RAM e SSD NVMe ideais.</p></div><span class="text-xs font-bold text-primary">Abrir ferramenta →</span></a><a href="/calculadora-fonte-pc-watts-2027.html" class="rounded-xl bg-surface-container border border-outline-variant p-5 hover:border-primary/60 transition-colors flex flex-col justify-between gap-3"><div><span class="inline-block px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-primary mb-3">Hardware PC</span><h3 class="font-headline-sm text-base text-on-surface mb-1.5">Calculadora de Fonte para PC (Watts Reais 2027)</h3><p class="text-xs text-on-surface-variant">Descubra a potência ideal (500W a 850W+) sem arriscar o setup.</p></div><span class="text-xs font-bold text-primary">Abrir ferramenta →</span></a><a href="/gerador-prompts-ia-2027.html" class="rounded-xl bg-surface-container border border-outline-variant p-5 hover:border-primary/60 transition-colors flex flex-col justify-between gap-3"><div><span class="inline-block px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-primary mb-3">Prompts</span><h3 class="font-headline-sm text-base text-on-surface mb-1.5">Gerador de Prompts de IA (GPT Web & Gemini Web)</h3><p class="text-xs text-on-surface-variant">Monte e copie prompts profissionais em 1 clique.</p></div><span class="text-xs font-bold text-primary">Abrir ferramenta →</span></a><a href="/calculadora-custo-api-ia-2027.html" class="rounded-xl bg-surface-container border border-outline-variant p-5 hover:border-primary/60 transition-colors flex flex-col justify-between gap-3"><div><span class="inline-block px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-primary mb-3">Custo API</span><h3 class="font-headline-sm text-base text-on-surface mb-1.5">Calculadora de Custo de API de IA em Reais</h3><p class="text-xs text-on-surface-variant">Compare OpenAI, Claude, Gemini e DeepSeek em R$/mês.</p></div><span class="text-xs font-bold text-primary">Abrir ferramenta →</span></a><a href="/comparador-gpus-rtx-ia-2027.html" class="rounded-xl bg-surface-container border border-outline-variant p-5 hover:border-primary/60 transition-colors flex flex-col justify-between gap-3"><div><span class="inline-block px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-primary mb-3">Placas RTX</span><h3 class="font-headline-sm text-base text-on-surface mb-1.5">Comparador de GPUs GeForce RTX para IA Local</h3><p class="text-xs text-on-surface-variant">O que cabe em 6, 8, 12 e 16 GB de VRAM.</p></div><span class="text-xs font-bold text-primary">Abrir ferramenta →</span></a>
-      </div>
+  <!-- 3. Ferramentas Gratuitas de TI & IA -->
+  <section id="ferramentas" class="space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+      <h2 class="text-xl font-bold text-on-surface">Ferramentas Gratuitas de TI &amp; IA</h2>
+      <span class="text-xs text-on-surface-variant">Calculadoras e geradores 100% online sem cadastro</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <a href="/calculadora-pc-ia-local.html" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-4 hover:border-primary transition-colors flex flex-col justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase text-primary">IA Local</span>
+        <h3 class="text-sm font-bold text-on-surface">Calculadora PC para IA Local</h3>
+        <span class="text-xs text-primary font-semibold">Abrir →</span>
+      </a>
+      <a href="/calculadora-fonte-pc-watts-2027.html" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-4 hover:border-primary transition-colors flex flex-col justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase text-primary">Hardware</span>
+        <h3 class="text-sm font-bold text-on-surface">Calculadora de Fonte PC (Watts)</h3>
+        <span class="text-xs text-primary font-semibold">Abrir →</span>
+      </a>
+      <a href="/gerador-prompts-ia-2027.html" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-4 hover:border-primary transition-colors flex flex-col justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase text-primary">Prompts</span>
+        <h3 class="text-sm font-bold text-on-surface">Gerador de Prompts IA 2027</h3>
+        <span class="text-xs text-primary font-semibold">Abrir →</span>
+      </a>
+      <a href="/calculadora-custo-api-ia-2027.html" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-4 hover:border-primary transition-colors flex flex-col justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase text-primary">Desenvolvedores</span>
+        <h3 class="text-sm font-bold text-on-surface">Calculadora Custo API de IA</h3>
+        <span class="text-xs text-primary font-semibold">Abrir →</span>
+      </a>
+      <a href="/comparador-gpus-rtx-ia-2027.html" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-4 hover:border-primary transition-colors flex flex-col justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase text-primary">GPUs</span>
+        <h3 class="text-sm font-bold text-on-surface">Comparador de GPUs RTX</h3>
+        <span class="text-xs text-primary font-semibold">Abrir →</span>
+      </a>
     </div>
   </section>
 
-  <section class="py-8 md:py-12" id="artigos">
-    <div class="max-w-7xl mx-auto px-6 md:px-8">
-      <div class="flex items-center justify-between mb-8">
-        <h2 class="font-headline-sm text-headline-sm md:font-headline-md text-on-surface">Guias e Análises Completas (2027)</h2>
-        <span class="font-label-md text-on-surface-variant hidden sm:inline-block">13 guias práticos</span>
+  <!-- 4. Guias Mais Recentes (Grade enxuta 3x2 = 6 guias) -->
+  <section id="ultimos-guias" class="space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+      <h2 class="text-xl font-bold text-on-surface">Guias Mais Recentes</h2>
+      <a href="#categorias" class="text-sm font-semibold text-primary hover:underline">Ver arquivo completo por categoria ↓</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <article class="rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/como-criar-pendrive-bootavel-windows-11-rufus-ventoy-2027.html" class="aspect-video w-full overflow-hidden bg-surface-container block">
+          <img class="w-full h-full object-cover" src="/img/guia-pendrive-bootavel-win11.png" alt="Pendrive Bootável Windows 11" loading="lazy"/>
+        </a>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase text-primary">Windows &amp; Manutenção</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug"><a class="hover:text-primary" href="/como-criar-pendrive-bootavel-windows-11-rufus-ventoy-2027.html">Como Criar Pendrive Bootável do Windows 11 (Rufus, Media Creation Tool e Ventoy) em 2027</a></h3>
+            <p class="text-xs text-on-surface-variant line-clamp-2">Passo a passo completo com ISO oficial, GPT/UEFI, bypass opcional e teclas de boot.</p>
+          </div>
+          <a class="text-sm font-semibold text-primary hover:underline" href="/como-criar-pendrive-bootavel-windows-11-rufus-ventoy-2027.html">Ler guia →</a>
+        </div>
+      </article>
+
+      <article class="rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/comandos-windows-reparar-sistema-sfc-dism-chkdsk-2027.html" class="aspect-video w-full overflow-hidden bg-surface-container block">
+          <img class="w-full h-full object-cover" src="/img/guia-comandos-reparo-windows.png" alt="Comandos para reparar Windows 11" loading="lazy"/>
+        </a>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase text-primary">Windows &amp; Manutenção</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug"><a class="hover:text-primary" href="/comandos-windows-reparar-sistema-sfc-dism-chkdsk-2027.html">Comandos Essenciais do Windows 11 para Reparar Sistema Travando (SFC, DISM, CHKDSK e Winget)</a></h3>
+            <p class="text-xs text-on-surface-variant line-clamp-2">Corrija arquivos corrompidos, atualize apps e resete a rede direto pelo Terminal.</p>
+          </div>
+          <a class="text-sm font-semibold text-primary hover:underline" href="/comandos-windows-reparar-sistema-sfc-dism-chkdsk-2027.html">Ler guia →</a>
+        </div>
+      </article>
+
+      <article class="rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/atalhos-windows-11-produtividade-area-transferencia-2027.html" class="aspect-video w-full overflow-hidden bg-surface-container block">
+          <img class="w-full h-full object-cover" src="/img/guia-atalhos-windows-11.png" alt="Atalhos ocultos Windows 11" loading="lazy"/>
+        </a>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase text-primary">Dicas de Informática</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug"><a class="hover:text-primary" href="/atalhos-windows-11-produtividade-area-transferencia-2027.html">15 Atalhos e Truques Ocultos do Windows 11 Que Todo Mundo Deveria Usar no Dia a Dia</a></h3>
+            <p class="text-xs text-on-surface-variant line-clamp-2">Win+V, captura com OCR, ditado por voz, áreas de trabalho e Microsoft PowerToys.</p>
+          </div>
+          <a class="text-sm font-semibold text-primary hover:underline" href="/atalhos-windows-11-produtividade-area-transferencia-2027.html">Ler guia →</a>
+        </div>
+      </article>
+
+      <article class="rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/como-usar-ia-no-dia-a-dia-trabalho-estudos-2027.html" class="aspect-video w-full overflow-hidden bg-surface-container block">
+          <img class="w-full h-full object-cover" src="/img/guia-ia-dia-a-dia.png" alt="Como usar IA no dia a dia" loading="lazy"/>
+        </a>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase text-primary">Inteligência Artificial</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug"><a class="hover:text-primary" href="/como-usar-ia-no-dia-a-dia-trabalho-estudos-2027.html">Como Usar Inteligência Artificial no Dia a Dia para Trabalhar e Estudar Melhor (Guia Prático 2027)</a></h3>
+            <p class="text-xs text-on-surface-variant line-clamp-2">Fórmula de prompt em 4 partes, NotebookLM com PDFs e proteção contra alucinações.</p>
+          </div>
+          <a class="text-sm font-semibold text-primary hover:underline" href="/como-usar-ia-no-dia-a-dia-trabalho-estudos-2027.html">Ler guia →</a>
+        </div>
+      </article>
+
+      <article class="rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/como-formatar-pc-ou-notebook-zero-backup-drivers-2027.html" class="aspect-video w-full overflow-hidden bg-surface-container block">
+          <img class="w-full h-full object-cover" src="/img/guia-formatar-pc-zero.png" alt="Como formatar PC do zero" loading="lazy"/>
+        </a>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase text-primary">Windows &amp; Manutenção</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug"><a class="hover:text-primary" href="/como-formatar-pc-ou-notebook-zero-backup-drivers-2027.html">Como Formatar PC ou Notebook do Zero Sem Perder Arquivos, Senhas e Drivers (Checklist 2027)</a></h3>
+            <p class="text-xs text-on-surface-variant line-clamp-2">Backup antes de formatar, licença digital, drivers e instalação limpa via Baixa Certa.</p>
+          </div>
+          <a class="text-sm font-semibold text-primary hover:underline" href="/como-formatar-pc-ou-notebook-zero-backup-drivers-2027.html">Ler guia →</a>
+        </div>
+      </article>
+
+      <article class="rounded-xl bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col hover:border-primary transition-colors">
+        <a href="/como-deixar-windows-11-mais-rapido-sem-formatar-2027.html" class="aspect-video w-full overflow-hidden bg-surface-container block">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7OujPQpEqPM2V8sUYKTIWuc3AuPCrY8N3fEtfJ_2RD8_gusDE4zqF-0-1WCAp-O_P9qAfo-P_HscvesxJWGAACdaQv0SCVhsV2NYZLe2rt28lcPhAe0dCORDP5QM17iSoAJjikwanDrGwMkoZ_ugciEPMiUCp6TzRrLf-KwDSs9YCbr25CRpuiHnKjwzg3YwLorXZvLlDJljv0UunrZoM2dDMhTTBUUx4sj0Zth9O8-GqXwQg1hhYizryTN8jTiw" alt="Deixar Windows 11 mais rápido" loading="lazy"/>
+        </a>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <span class="text-[11px] font-bold uppercase text-primary">Windows &amp; Manutenção</span>
+            <h3 class="text-base font-bold text-on-surface leading-snug"><a class="hover:text-primary" href="/como-deixar-windows-11-mais-rapido-sem-formatar-2027.html">Como Deixar o Windows 11 Mais Rápido Sem Formatar (2027)</a></h3>
+            <p class="text-xs text-on-surface-variant line-clamp-2">Checklist para acelerar inicialização, energia, armazenamento e evitar otimizadores falsos.</p>
+          </div>
+          <a class="text-sm font-semibold text-primary hover:underline" href="/como-deixar-windows-11-mais-rapido-sem-formatar-2027.html">Ler guia →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. Explorar por Categoria (Arquivo Escalável) -->
+  <section id="categorias" class="space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+      <h2 class="text-xl font-bold text-on-surface">Explorar por Categoria</h2>
+      <span class="text-xs text-on-surface-variant">Todo o acervo organizado por tema para crescer sem poluir a capa</span>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Windows & Manutenção -->
+      <div id="cat-windows" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-5 space-y-3">
+        <h3 class="text-base font-bold text-on-surface border-b border-outline-variant pb-2">Windows, Boot &amp; Manutenção</h3>
+        <ul class="divide-y divide-outline-variant text-sm">
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/como-criar-pendrive-bootavel-windows-11-rufus-ventoy-2027.html">Como Criar Pendrive Bootável do Windows 11 (Rufus e Ventoy)</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/comandos-windows-reparar-sistema-sfc-dism-chkdsk-2027.html">Comandos Essenciais do Windows 11 (SFC, DISM, CHKDSK e Winget)</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/atalhos-windows-11-produtividade-area-transferencia-2027.html">15 Atalhos e Truques Ocultos do Windows 11</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/como-formatar-pc-ou-notebook-zero-backup-drivers-2027.html">Como Formatar PC ou Notebook do Zero Sem Perder Dados</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/como-deixar-windows-11-mais-rapido-sem-formatar-2027.html">Como Deixar o Windows 11 Mais Rápido Sem Formatar</a></li>
+          <li class="pt-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/como-clonar-hd-para-ssd-sem-perder-arquivos-2027.html">Como Clonar HD para SSD Sem Perder Arquivos</a></li>
+        </ul>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <article class="group rounded-xl bg-surface-container border border-primary/40 overflow-hidden flex flex-col transition-all duration-300 hover:border-primary">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" src="/img/microchip-sob-a-pele.jpg" alt="Microchips Sob a Pele: Como Funcionam os Implantes RFID e NFC" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Tecnologia &amp; Ciência</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">Microchips Sob a Pele: Como Funcionam os Implantes RFID e NFC (2027)</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Como funcionam sem bateria, usos reais para portas e cartões, e o que é mito sobre rastreamento.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/microchips-sob-a-pele-rfid-nfc-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7OujPQpEqPM2V8sUYKTIWuc3AuPCrY8N3fEtfJ_2RD8_gusDE4zqF-0-1WCAp-O_P9qAfo-P_HscvesxJWGAACdaQv0SCVhsV2NYZLe2rt28lcPhAe0dCORDP5QM17iSoAJjikwanDrGwMkoZ_ugciEPMiUCp6TzRrLf-KwDSs9YCbr25CRpuiHnKjwzg3YwLorXZvLlDJljv0UunrZoM2dDMhTTBUUx4sj0Zth9O8-GqXwQg1hhYizryTN8jTiw" alt="Como Deixar o Windows 11 Mais Rápido Sem Formatar (2027)" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Windows &amp; TI</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">Como Deixar o Windows 11 Mais Rápido Sem Formatar (2027)</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Checklist de engenharia para acelerar boot, energia, armazenamento e evitar otimizadores falsos.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/como-deixar-windows-11-mais-rapido-sem-formatar-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7OujPQpEqPM2V8sUYKTIWuc3AuPCrY8N3fEtfJ_2RD8_gusDE4zqF-0-1WCAp-O_P9qAfo-P_HscvesxJWGAACdaQv0SCVhsV2NYZLe2rt28lcPhAe0dCORDP5QM17iSoAJjikwanDrGwMkoZ_ugciEPMiUCp6TzRrLf-KwDSs9YCbr25CRpuiHnKjwzg3YwLorXZvLlDJljv0UunrZoM2dDMhTTBUUx4sj0Zth9O8-GqXwQg1hhYizryTN8jTiw" alt="Melhor Notebook para Trabalho e Faculdade Custo-Benefício (2027)" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Notebooks</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">Melhor Notebook para Trabalho e Faculdade Custo-Benefício (2027)</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Core i3, Ryzen 5, Ryzen 7 e Core Ultra: o que exigir na ficha técnica.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/notebook-para-trabalho-e-faculdade-custo-beneficio-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPJZzQ6ZUJ_JhtN09KDndLS_5GhE0hLEBhBRq2r2lPM4cTUxcP5jPxcmHLEhbg2u0McEKmomgRcTjJqWqrxKu-MCdFzvzfGZbaXTtN1q_ZQg0qw-oxbcyLmDOC4Px4OG9kleDxiVNuGUALg4gf3HvjVtpaej_TrBk09oGRizzAoOMZN07XlB4V8QULPF1B0RRfj9wShvZXCa1-D-fnP8575QBM6uhU0NtLVJs5DXxGoq2QV8kaRUgFlpGmEEuq8mE" alt="Carregador GaN USB-C 35W e 65W: Vale a Pena em 2027?" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Energia &amp; USB-C</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">Carregador GaN USB-C 35W e 65W: Vale a Pena em 2027?</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Como escolher carregador rápido seguro para celular e notebook sem danificar a bateria.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/carregador-gan-usb-c-vale-a-pena-notebook-celular-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7OujPQpEqPM2V8sUYKTIWuc3AuPCrY8N3fEtfJ_2RD8_gusDE4zqF-0-1WCAp-O_P9qAfo-P_HscvesxJWGAACdaQv0SCVhsV2NYZLe2rt28lcPhAe0dCORDP5QM17iSoAJjikwanDrGwMkoZ_ugciEPMiUCp6TzRrLf-KwDSs9YCbr25CRpuiHnKjwzg3YwLorXZvLlDJljv0UunrZoM2dDMhTTBUUx4sj0Zth9O8-GqXwQg1hhYizryTN8jTiw" alt="Como Clonar HD para SSD Sem Perder Arquivos (2027)" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Armazenamento</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">Como Clonar HD para SSD Sem Perder Arquivos (2027)</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Migre Windows e arquivos sem formatar usando clonagem ou Dock Station SATA.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/como-clonar-hd-para-ssd-sem-perder-arquivos-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPJZzQ6ZUJ_JhtN09KDndLS_5GhE0hLEBhBRq2r2lPM4cTUxcP5jPxcmHLEhbg2u0McEKmomgRcTjJqWqrxKu-MCdFzvzfGZbaXTtN1q_ZQg0qw-oxbcyLmDOC4Px4OG9kleDxiVNuGUALg4gf3HvjVtpaej_TrBk09oGRizzAoOMZN07XlB4V8QULPF1B0RRfj9wShvZXCa1-D-fnP8575QBM6uhU0NtLVJs5DXxGoq2QV8kaRUgFlpGmEEuq8mE" alt="IA para Criar Vídeos de Graça em 2027: Melhores Ferramentas" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Vídeo &amp; Animação</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">IA para Criar Vídeos de Graça em 2027: Melhores Ferramentas</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Comparativo direto (Gemini Web, Kling, CapCut, Luma) e fluxo artes GPT Web + animações Gemini Web.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/ia-para-criar-videos-de-graca-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkjNxFiI4oDi7Go6p4UJKiNL5dz3fX0M_LK3zkraMy_YbzIbGsT3Q31jorxD8xb-JoCxLEe86GH_kUi4IUhQB0hxgoygMH9_E-sndaaylY1n-eg33K1wfLY8wIXLGpPg-ZKk58Lqvd9gAQdu6WtRWDTQk5sWo7-eXm2J_UBnwzILNTElTron3CEtSVd1cAdUigYmrgcgkBPt5vMQAhu-KskyKo9X55eCc-ZzxApT_ZNXHAqm5M7BcklvdcMUgJI54" alt="ChatGPT vs Claude vs Gemini (2027): Qual Escolher na Prática?" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Comparativo de IAs</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">ChatGPT vs Claude vs Gemini (2027): Qual Escolher na Prática?</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Quando usar cada uma das três principais IAs do Brasil sem pagar assinatura errada.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/chatgpt-vs-claude-vs-gemini-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMSCw92SyX59WAswC4SCUFNCv0Q7qkbzXqINiyOlSR5f6zQDPFDa-E-GmMIOBAk8PTIbgic7VxhkBDgdeLmecSrxkJaApYxncbX98-Sg-g8mhVCX5CFBT4pfjnULePguZWwq_KTLvyqT11syDQDaDPEW_otuM4IyhZ3hUETyn2Yx207Dw7Qn8z_l4Vu6dI_DUfMO3-dhahW0dhyq5mse2lSDzVkBP7XFYu8Tg_1B4E8_CTAbtITsY-w8xrMgDgtFg" alt="Prompts de IA para Fotos Profissionais e Restauração (2027)" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Prompts Prontos</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">Prompts de IA para Fotos Profissionais e Restauração (2027)</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Comandos testados no GPT Web para foto LinkedIn, restaurar foto antiga, anos 80 e não mudar o rosto.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/prompts-ia-para-fotos-profissionais-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7OujPQpEqPM2V8sUYKTIWuc3AuPCrY8N3fEtfJ_2RD8_gusDE4zqF-0-1WCAp-O_P9qAfo-P_HscvesxJWGAACdaQv0SCVhsV2NYZLe2rt28lcPhAe0dCORDP5QM17iSoAJjikwanDrGwMkoZ_ugciEPMiUCp6TzRrLf-KwDSs9YCbr25CRpuiHnKjwzg3YwLorXZvLlDJljv0UunrZoM2dDMhTTBUUx4sj0Zth9O8-GqXwQg1hhYizryTN8jTiw" alt="Melhor Notebook para IA, Programação e Edição em 2027" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Hardware Testado</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">Melhor Notebook para IA, Programação e Edição em 2027</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">VRAM (RTX), Core Ultra, Ryzen, SSD NVMe e modelos conferidos na Loja Penner Tech.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/melhor-notebook-para-ia-e-programacao-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7OujPQpEqPM2V8sUYKTIWuc3AuPCrY8N3fEtfJ_2RD8_gusDE4zqF-0-1WCAp-O_P9qAfo-P_HscvesxJWGAACdaQv0SCVhsV2NYZLe2rt28lcPhAe0dCORDP5QM17iSoAJjikwanDrGwMkoZ_ugciEPMiUCp6TzRrLf-KwDSs9YCbr25CRpuiHnKjwzg3YwLorXZvLlDJljv0UunrZoM2dDMhTTBUUx4sj0Zth9O8-GqXwQg1hhYizryTN8jTiw" alt="Como Rodar IA Local em Notebook com 8 GB de VRAM (2027)" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">IA Local</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">Como Rodar IA Local em Notebook com 8 GB de VRAM (2027)</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Passo a passo com Ollama, DeepSeek e Llama offline em notebooks com RTX.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/como-rodar-ia-local-notebook-8gb-vram-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkjNxFiI4oDi7Go6p4UJKiNL5dz3fX0M_LK3zkraMy_YbzIbGsT3Q31jorxD8xb-JoCxLEe86GH_kUi4IUhQB0hxgoygMH9_E-sndaaylY1n-eg33K1wfLY8wIXLGpPg-ZKk58Lqvd9gAQdu6WtRWDTQk5sWo7-eXm2J_UBnwzILNTElTron3CEtSVd1cAdUigYmrgcgkBPt5vMQAhu-KskyKo9X55eCc-ZzxApT_ZNXHAqm5M7BcklvdcMUgJI54" alt="NotebookLM: Como Usar Grátis para Estudos e Concursos (2027)" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Estudos &amp; Concursos</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">NotebookLM: Como Usar Grátis para Estudos e Concursos (2027)</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Resuma apostilas e editais em PDF com citações exatas da página sem invenções.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/notebooklm-como-usar-para-estudos-e-concursos-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7OujPQpEqPM2V8sUYKTIWuc3AuPCrY8N3fEtfJ_2RD8_gusDE4zqF-0-1WCAp-O_P9qAfo-P_HscvesxJWGAACdaQv0SCVhsV2NYZLe2rt28lcPhAe0dCORDP5QM17iSoAJjikwanDrGwMkoZ_ugciEPMiUCp6TzRrLf-KwDSs9YCbr25CRpuiHnKjwzg3YwLorXZvLlDJljv0UunrZoM2dDMhTTBUUx4sj0Zth9O8-GqXwQg1hhYizryTN8jTiw" alt="Melhor SSD NVMe para Notebook e PC em 2027" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Upgrade &amp; SSD</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">Melhor SSD NVMe para Notebook e PC em 2027</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">Como escolher SSD NVMe de 500 GB ou 1 TB sem cair em pegadinhas.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/melhor-ssd-nvme-para-notebook-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
-      <article class="group rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col transition-all duration-300 hover:border-primary/50">
-        <div class="aspect-video w-full overflow-hidden bg-surface-container-low">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMSCw92SyX59WAswC4SCUFNCv0Q7qkbzXqINiyOlSR5f6zQDPFDa-E-GmMIOBAk8PTIbgic7VxhkBDgdeLmecSrxkJaApYxncbX98-Sg-g8mhVCX5CFBT4pfjnULePguZWwq_KTLvyqT11syDQDaDPEW_otuM4IyhZ3hUETyn2Yx207Dw7Qn8z_l4Vu6dI_DUfMO3-dhahW0dhyq5mse2lSDzVkBP7XFYu8Tg_1B4E8_CTAbtITsY-w8xrMgDgtFg" alt="IA para Fazer Slides e Apresentações Grátis em 2027" loading="lazy"/>
-        </div>
-        <div class="p-6 flex flex-col flex-1 justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary mb-4">Produtividade</span>
-            <h3 class="font-headline-sm text-headline-sm md:font-headline-md md:text-headline-md text-on-surface mb-2.5">IA para Fazer Slides e Apresentações Grátis em 2027</h3>
-            <p class="font-body-sm text-body-sm text-on-surface-variant">As melhores opções gratuitas (Gamma, Gemini, Canva) que exportam apresentações prontas.</p>
-          </div>
-          <div class="pt-2">
-            <a class="inline-flex items-center font-label-lg text-label-lg text-primary hover:text-on-surface transition-colors" href="/ia-para-fazer-slides-e-apresentacoes-gratis-2027.html">Ler guia →</a>
-          </div>
-        </div>
-      </article>
+
+      <!-- Inteligência Artificial -->
+      <div id="cat-ia" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-5 space-y-3">
+        <h3 class="text-base font-bold text-on-surface border-b border-outline-variant pb-2">Inteligência Artificial &amp; Prompts</h3>
+        <ul class="divide-y divide-outline-variant text-sm">
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/como-usar-ia-no-dia-a-dia-trabalho-estudos-2027.html">Como Usar IA no Dia a Dia para Trabalhar e Estudar Melhor</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/chatgpt-vs-claude-vs-gemini-2027.html">ChatGPT vs Claude vs Gemini: Qual Escolher em 2027?</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/notebooklm-como-usar-para-estudos-e-concursos-2027.html">NotebookLM: Como Usar para Estudos e Concursos</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/como-rodar-ia-local-notebook-8gb-vram-2027.html">Como Rodar IA Local em Notebook com 8 GB de VRAM</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/ia-para-criar-videos-de-graca-2027.html">IA para Criar Vídeos de Graça em 2027</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/ia-para-fazer-slides-e-apresentacoes-gratis-2027.html">IA para Fazer Slides e Apresentações Grátis</a></li>
+          <li class="pt-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/prompts-ia-para-fotos-profissionais-2027.html">Prompts de IA para Fotos Profissionais</a></li>
+        </ul>
+      </div>
+
+      <!-- Hardware & SSDs -->
+      <div id="cat-hardware" class="rounded-xl bg-surface-container-lowest border border-outline-variant p-5 space-y-3">
+        <h3 class="text-base font-bold text-on-surface border-b border-outline-variant pb-2">Hardware, Notebooks &amp; Inovação</h3>
+        <ul class="divide-y divide-outline-variant text-sm">
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/melhor-notebook-para-ia-e-programacao-2027.html">Melhor Notebook para IA e Programação em 2027</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/notebook-para-trabalho-e-faculdade-custo-beneficio-2027.html">Notebook para Trabalho e Faculdade Custo-Benefício</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/melhor-ssd-nvme-para-notebook-2027.html">Melhor SSD NVMe para Notebook em 2027</a></li>
+          <li class="py-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/carregador-gan-usb-c-vale-a-pena-notebook-celular-2027.html">Carregador GaN USB-C Vale a Pena para Notebook e Celular?</a></li>
+          <li class="pt-2.5"><a class="font-semibold text-on-surface hover:text-primary" href="/microchips-sob-a-pele-rfid-nfc-2027.html">Microchips Sob a Pele (RFID e NFC): Tecnologia e Riscos</a></li>
+        </ul>
       </div>
     </div>
   </section>
 </main>
-<footer class="w-full bg-surface-container-lowest mt-14 border-t border-outline-variant/40">
-  <div class="max-w-7xl mx-auto px-6 md:px-8 py-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-    <div class="flex flex-col gap-1.5">
-      <a class="font-headline-sm text-headline-sm text-on-surface font-bold" href="/">Penner Tech — Blog Tech &amp; IA</a>
-      <p class="font-body-sm text-body-sm text-on-surface-variant">Por Renato Penner · Engenheiro da Computação. Links de loja possuem transparência de afiliado.</p>
+
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant mt-12">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="text-sm text-on-surface-variant text-center md:text-left">
+      <strong class="text-on-surface">Penner Tech — Blog Tech &amp; IA</strong> · Por Renato Penner
     </div>
-    <nav aria-label="Ecossistema Penner Tech" class="flex flex-wrap items-center gap-5 text-sm font-medium">
-      <a class="text-primary hover:text-on-surface transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://loja.pennertech.com.br/notebooks.html" target="_blank" rel="noopener">Notebooks</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://loja.pennertech.com.br/ssd.html" target="_blank" rel="noopener">SSDs</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">BaixaTube</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.youtube.com/@renatopenner" target="_blank" rel="noopener">YouTube</a>
-      <a class="text-on-surface-variant hover:text-primary transition-colors" href="https://www.instagram.com/pennerrenato/" target="_blank" rel="noopener">Instagram</a>
+    <nav aria-label="Ecossistema Penner Tech" class="flex flex-wrap items-center justify-center gap-5 text-sm text-on-surface-variant">
+      <a class="hover:text-primary transition-colors" href="https://loja.pennertech.com.br/" target="_blank" rel="noopener">Loja</a>
+      <a class="hover:text-primary transition-colors" href="https://noticias.pennertech.com.br/" target="_blank" rel="noopener">Notícias</a>
+      <a class="hover:text-primary transition-colors" href="https://baixa.pennertech.com.br/" target="_blank" rel="noopener">Baixa Certa</a>
+      <a class="hover:text-primary transition-colors" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens</a>
+      <a class="hover:text-primary transition-colors" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">BaixaTube</a>
+      <a class="hover:text-primary transition-colors" href="https://www.youtube.com/@renatopenner" target="_blank" rel="noopener">YouTube</a>
     </nav>
   </div>
 </footer>
+
 <script>
-  const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu');
-  if (mb && mm) mb.addEventListener('click', () => mm.classList.toggle('hidden'));
-</script>
-<script>
+const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu');
+if (mb && mm) mb.addEventListener('click', () => mm.classList.toggle('hidden'));
 (function(){
   var btn = document.getElementById('btn-tema');
   if (!btn) return;
   function syncIcon() {
     var isDark = document.documentElement.classList.contains('dark');
     btn.textContent = isDark ? '☀️' : '🌙';
-    btn.title = isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro';
   }
   btn.addEventListener('click', function() {
     var isDark = document.documentElement.classList.toggle('dark');
@@ -483,5 +451,44 @@
   });
   syncIcon();
 })();
+
+const ALL_GUIDES = [
+  {t:'Como Criar Pendrive Bootável do Windows 11 (Rufus, Media Creation Tool e Ventoy)',u:'/como-criar-pendrive-bootavel-windows-11-rufus-ventoy-2027.html',c:'Windows & Manutenção'},
+  {t:'Comandos Essenciais do Windows 11 para Reparar Sistema Travando (SFC, DISM, CHKDSK e Winget)',u:'/comandos-windows-reparar-sistema-sfc-dism-chkdsk-2027.html',c:'Windows & Manutenção'},
+  {t:'15 Atalhos e Truques Ocultos do Windows 11 Que Todo Mundo Deveria Usar',u:'/atalhos-windows-11-produtividade-area-transferencia-2027.html',c:'Dicas de Informática'},
+  {t:'Como Usar Inteligência Artificial no Dia a Dia para Trabalhar e Estudar Melhor',u:'/como-usar-ia-no-dia-a-dia-trabalho-estudos-2027.html',c:'Inteligência Artificial'},
+  {t:'Como Formatar PC ou Notebook do Zero Sem Perder Arquivos, Senhas e Drivers',u:'/como-formatar-pc-ou-notebook-zero-backup-drivers-2027.html',c:'Windows & Manutenção'},
+  {t:'Como Deixar o Windows 11 Mais Rápido Sem Formatar',u:'/como-deixar-windows-11-mais-rapido-sem-formatar-2027.html',c:'Windows & Manutenção'},
+  {t:'Como Clonar HD para SSD Sem Perder Arquivos',u:'/como-clonar-hd-para-ssd-sem-perder-arquivos-2027.html',c:'Windows & Manutenção'},
+  {t:'ChatGPT vs Claude vs Gemini: Qual Escolher em 2027?',u:'/chatgpt-vs-claude-vs-gemini-2027.html',c:'Inteligência Artificial'},
+  {t:'NotebookLM: Como Usar para Estudos e Concursos',u:'/notebooklm-como-usar-para-estudos-e-concursos-2027.html',c:'Inteligência Artificial'},
+  {t:'Como Rodar IA Local em Notebook com 8 GB de VRAM',u:'/como-rodar-ia-local-notebook-8gb-vram-2027.html',c:'Inteligência Artificial'},
+  {t:'IA para Criar Vídeos de Graça em 2027',u:'/ia-para-criar-videos-de-graca-2027.html',c:'Inteligência Artificial'},
+  {t:'IA para Fazer Slides e Apresentações Grátis',u:'/ia-para-fazer-slides-e-apresentacoes-gratis-2027.html',c:'Inteligência Artificial'},
+  {t:'Prompts de IA para Fotos Profissionais',u:'/prompts-ia-para-fotos-profissionais-2027.html',c:'Inteligência Artificial'},
+  {t:'Melhor Notebook para IA e Programação em 2027',u:'/melhor-notebook-para-ia-e-programacao-2027.html',c:'Hardware'},
+  {t:'Notebook para Trabalho e Faculdade Custo-Benefício',u:'/notebook-para-trabalho-e-faculdade-custo-beneficio-2027.html',c:'Hardware'},
+  {t:'Melhor SSD NVMe para Notebook em 2027',u:'/melhor-ssd-nvme-para-notebook-2027.html',c:'Hardware'},
+  {t:'Carregador GaN USB-C Vale a Pena para Notebook e Celular?',u:'/carregador-gan-usb-c-vale-a-pena-notebook-celular-2027.html',c:'Hardware'},
+  {t:'Microchips Sob a Pele (RFID e NFC): Tecnologia e Riscos',u:'/microchips-sob-a-pele-rfid-nfc-2027.html',c:'Inovação'},
+  {t:'Calculadora PC para IA Local',u:'/calculadora-pc-ia-local.html',c:'Ferramenta'},
+  {t:'Calculadora de Fonte PC (Watts)',u:'/calculadora-fonte-pc-watts-2027.html',c:'Ferramenta'},
+  {t:'Gerador de Prompts IA 2027',u:'/gerador-prompts-ia-2027.html',c:'Ferramenta'},
+  {t:'Calculadora Custo API de IA',u:'/calculadora-custo-api-ia-2027.html',c:'Ferramenta'},
+  {t:'Comparador de GPUs RTX',u:'/comparador-gpus-rtx-ia-2027.html',c:'Ferramenta'}
+];
+const bs = document.getElementById('blog-search'), mbs = document.getElementById('mobile-blog-search');
+const sSec = document.getElementById('search-results-section'), sGrid = document.getElementById('search-results-grid');
+function applySearch(val) {
+  const q = (val || '').trim().toLowerCase();
+  if (!q) { sSec.classList.add('hidden'); sGrid.innerHTML = ''; return; }
+  const hits = ALL_GUIDES.filter(g => g.t.toLowerCase().includes(q) || g.c.toLowerCase().includes(q));
+  sSec.classList.remove('hidden');
+  sGrid.innerHTML = hits.length
+    ? hits.map(g => `<a href="${g.u}" class="block bg-surface-container-lowest border border-outline-variant rounded-xl p-4 hover:border-primary"><span class="text-[11px] font-bold uppercase text-primary">${g.c}</span><h3 class="text-sm font-bold text-on-surface mt-1">${g.t}</h3></a>`).join('')
+    : '<p class="text-sm text-on-surface-variant col-span-full">Nenhum guia encontrado.</p>';
+}
+if (bs) bs.addEventListener('input', () => applySearch(bs.value));
+if (mbs) mbs.addEventListener('input', () => applySearch(mbs.value));
 </script>
 </body></html>
