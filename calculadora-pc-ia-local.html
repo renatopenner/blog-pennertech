@@ -12,22 +12,25 @@
 </script>
 <style>
   :root {
-    --c-surface: #f8fafc;
-    --c-surface-dim: #f1f5f9;
+    --c-surface: #faf8ff;
+    --c-surface-dim: #d2d9f4;
     --c-surface-container-lowest: #ffffff;
-    --c-surface-container-low: #ffffff;
-    --c-surface-container: #ffffff;
-    --c-surface-container-high: #f1f5f9;
-    --c-surface-container-highest: #e2e8f0;
-    --c-on-surface: #0f172a;
-    --c-on-background: #0f172a;
-    --c-on-surface-variant: #475569;
-    --c-outline: #94a3b8;
-    --c-outline-variant: #cbd5e1;
-    --c-primary: #0284c7;
-    --c-primary-container: #0284c7;
+    --c-surface-container-low: #f2f3ff;
+    --c-surface-container: #eaedff;
+    --c-surface-container-high: #e2e7ff;
+    --c-surface-container-highest: #dae2fd;
+    --c-on-surface: #131b2e;
+    --c-on-background: #131b2e;
+    --c-on-surface-variant: #3f4850;
+    --c-outline: #707881;
+    --c-outline-variant: #bfc7d2;
+    --c-primary: #006194;
+    --c-primary-container: #007bb9;
     --c-on-primary: #ffffff;
-    --c-on-primary-container: #ffffff;
+    --c-on-primary-container: #fdfcff;
+  }
+  html:not(.dark) .rounded-xl.bg-surface-container {
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
   }
   html.dark {
     --c-surface: #0d1322;
