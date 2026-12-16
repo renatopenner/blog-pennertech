@@ -265,6 +265,24 @@
       <h2 class="font-headline-md text-on-surface">4. Teclas de Boot Menu por fabricante</h2>
       <p>Ligue o computador com o pendrive espetado e pressione repetidamente a tecla de <strong>Boot Menu</strong> da sua marca: <strong>Dell / Lenovo</strong> (<code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">F12</code>), <strong>ASUS / Acer</strong> (<code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">F8</code> ou <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">F12</code>), <strong>HP</strong> (<code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">F9</code> ou <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">Esc</code>), <strong>Samsung</strong> (<code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">F10</code> ou <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">Esc</code>).</p>
     </section>
+        <section class="space-y-4">
+      <h2 class="font-headline-md text-on-surface">5. Bônus: Como Gravar o Hiren's BootCD PE em um Pendrive (Kit de Resgate)</h2>
+      <p>Além do instalador do Windows 11, todo técnico e usuário avançado deve ter um pendrive com o <strong>Hiren's BootCD PE</strong> — um ambiente de resgate baseado em Windows PE que roda direto da memória RAM sem precisar de sistema instalado no SSD. Ele permite recuperar arquivos de PCs que não ligam, testar a saúde de discos (CrystalDiskInfo), gerenciar partições e resetar senhas locais esquecidas.</p>
+      <ol class="list-decimal pl-6 space-y-2">
+        <li>Baixe a ISO oficial e gratuita diretamente em <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">hirensbootcd.org/download</code> (arquivo <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">HBCD_PE_x64.iso</code>).</li>
+        <li><strong>Via Rufus (pendrive dedicado):</strong> conecte um pendrive de 4 GB ou mais, abra o Rufus, selecione o pendrive em <em>Dispositivo</em>, clique em <em>Selecionar</em> e escolha a ISO <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">HBCD_PE_x64.iso</code>. Mantenha <strong>GPT + UEFI</strong> (ou MBR para PCs antigos) e clique em <strong>Iniciar</strong>.</li>
+        <li><strong>Via Ventoy (pendrive multi-boot):</strong> se o seu pendrive já usa Ventoy, não precisa formatar nada — basta copiar o arquivo <code class="px-1.5 py-0.5 rounded bg-surface-container text-primary">HBCD_PE_x64.iso</code> para dentro dele ao lado da ISO do Windows 11.</li>
+      </ol>
+      <figure class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container">
+        <img src="/img/hirens-boot-rufus.png" alt="Gravando a ISO do Hiren's BootCD PE no pendrive com Rufus" class="w-full h-auto object-cover" loading="lazy"/>
+        <figcaption class="px-4 py-2.5 text-xs text-on-surface-variant">Gravação da ISO HBCD_PE_x64.iso no Rufus selecionando o pendrive USB e esquema GPT/UEFI.</figcaption>
+      </figure>
+      <p>Ao dar boot pelo pendrive no Boot Menu (F12/F8/Esc), você verá a área de trabalho completa do <strong>Hiren's BootCD PE</strong> com acesso imediato à pasta <em>Utilities</em> (diagnóstico de SSD/HD, clonagem, antivírus offline e recuperação de dados). E se decidir partir para uma formatação definitiva depois do resgate, siga nosso guia ilustrado de <a href="/como-fazer-instalacao-limpa-windows-11-passo-a-passo-2027.html" class="text-primary font-semibold underline">instalação limpa do Windows 11 passo a passo</a>.</p>
+      <figure class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container">
+        <img src="/img/hirens-boot-pe-desktop.png" alt="Ambiente de resgate Windows PE do Hiren's BootCD PE" class="w-full h-auto object-cover" loading="lazy"/>
+        <figcaption class="px-4 py-2.5 text-xs text-on-surface-variant">Área de trabalho de resgate do Hiren's BootCD PE com ferramentas de saúde de disco, backup e recuperação.</figcaption>
+      </figure>
+    </section>
     <section class="rounded-xl bg-surface-container-low border border-outline-variant p-6 space-y-3">
       <h2 class="font-headline-md text-on-surface">Perguntas Frequentes</h2>
       <details class="rounded-lg bg-surface-container border border-outline-variant p-4">
