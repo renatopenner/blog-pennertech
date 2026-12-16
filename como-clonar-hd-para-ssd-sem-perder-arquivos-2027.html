@@ -1,6 +1,53 @@
 <!DOCTYPE html>
-<html class="dark" lang="pt-BR">
+<html lang="pt-BR">
 <head>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('pt_blog_tema');
+    if (t === 'escuro') document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --c-surface: #f8fafc;
+    --c-surface-dim: #f1f5f9;
+    --c-surface-container-lowest: #ffffff;
+    --c-surface-container-low: #ffffff;
+    --c-surface-container: #ffffff;
+    --c-surface-container-high: #f1f5f9;
+    --c-surface-container-highest: #e2e8f0;
+    --c-on-surface: #0f172a;
+    --c-on-background: #0f172a;
+    --c-on-surface-variant: #475569;
+    --c-outline: #94a3b8;
+    --c-outline-variant: #cbd5e1;
+    --c-primary: #0284c7;
+    --c-primary-container: #0284c7;
+    --c-on-primary: #ffffff;
+    --c-on-primary-container: #ffffff;
+  }
+  html.dark {
+    --c-surface: #0d1322;
+    --c-surface-dim: #0d1322;
+    --c-surface-container-lowest: #080e1d;
+    --c-surface-container-low: #151b2b;
+    --c-surface-container: #191f2f;
+    --c-surface-container-high: #242a3a;
+    --c-surface-container-highest: #2f3445;
+    --c-on-surface: #dde2f8;
+    --c-on-background: #dde2f8;
+    --c-on-surface-variant: #bdc8d1;
+    --c-outline: #87929a;
+    --c-outline-variant: #3e484f;
+    --c-primary: #8ed5ff;
+    --c-primary-container: #38bdf8;
+    --c-on-primary: #00354a;
+    --c-on-primary-container: #004965;
+  }
+</style>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
@@ -33,42 +80,42 @@
             "surface-tint": "#7bd0ff",
             "tertiary-fixed": "#ffddb8",
             "on-secondary-fixed-variant": "#3c475a",
-            "surface-dim": "#0d1322",
+            "surface-dim": "var(--c-surface-dim)",
             "inverse-on-surface": "#2a3040",
             "error": "#ffb4ab",
             "primary-fixed": "#c4e7ff",
-            "surface-container-high": "#242a3a",
-            "primary": "#8ed5ff",
+            "surface-container-high": "var(--c-surface-container-high)",
+            "primary": "var(--c-primary)",
             "secondary-container": "#3e495d",
             "on-secondary-fixed": "#111c2d",
-            "primary-container": "#38bdf8",
-            "on-background": "#dde2f8",
-            "on-primary-container": "#004965",
+            "primary-container": "var(--c-primary-container)",
+            "on-background": "var(--c-on-background)",
+            "on-primary-container": "var(--c-on-primary-container)",
             "tertiary": "#ffc176",
             "secondary": "#bcc7de",
-            "outline-variant": "#3e484f",
-            "on-surface": "#dde2f8",
-            "outline": "#87929a",
+            "outline-variant": "var(--c-outline-variant)",
+            "on-surface": "var(--c-on-surface)",
+            "outline": "var(--c-outline)",
             "on-primary-fixed-variant": "#004c69",
             "tertiary-fixed-dim": "#ffb960",
             "primary-fixed-dim": "#7bd0ff",
-            "surface-container-low": "#151b2b",
-            "on-primary": "#00354a",
-            "surface": "#0d1322",
-            "background": "#0d1322",
-            "on-surface-variant": "#bdc8d1",
+            "surface-container-low": "var(--c-surface-container-low)",
+            "on-primary": "var(--c-on-primary)",
+            "surface": "var(--c-surface)",
+            "background": "var(--c-surface)",
+            "on-surface-variant": "var(--c-on-surface-variant)",
             "on-primary-fixed": "#001e2c",
             "on-error-container": "#ffdad6",
             "on-secondary": "#263143",
-            "surface-container-highest": "#2f3445",
+            "surface-container-highest": "var(--c-surface-container-highest)",
             "inverse-primary": "#00668a",
             "on-error": "#690005",
             "secondary-fixed-dim": "#bcc7de",
             "error-container": "#93000a",
-            "surface-container": "#191f2f",
+            "surface-container": "var(--c-surface-container)",
             "on-tertiary-container": "#613b00",
             "surface-variant": "#2f3445",
-            "surface-container-lowest": "#080e1d",
+            "surface-container-lowest": "var(--c-surface-container-lowest)",
             "on-tertiary": "#472a00",
             "surface-bright": "#33394a",
             "tertiary-container": "#f1a02b",
@@ -145,9 +192,9 @@
       <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="https://viagens.pennertech.com.br/" target="_blank" rel="noopener">Viagens ↗</a>
       <a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="https://www.youtube.com/@renatopenner" target="_blank" rel="noopener">YouTube ↗</a>
     </nav>
-    <button aria-label="Abrir menu" class="md:hidden text-on-surface-variant hover:text-on-surface p-2 rounded-lg" id="mobile-menu-btn" type="button">
+    <div class="flex items-center gap-2"><button id="btn-tema" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema claro/escuro" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-outline-variant bg-surface-container-high text-on-surface hover:border-primary transition-colors text-base cursor-pointer">🌙</button><button aria-label="Abrir menu" class="md:hidden text-on-surface-variant hover:text-on-surface p-2 rounded-lg" id="mobile-menu-btn" type="button">
       <span class="material-symbols-outlined">menu</span>
-    </button>
+    </button></div>
   </div>
   <div class="hidden md:hidden bg-surface-container-low/95 backdrop-blur-md px-6 pb-6 pt-2 border-t border-outline-variant/40" id="mobile-menu">
     <nav class="flex flex-col gap-3">
@@ -211,5 +258,22 @@
 <script>
   const mb = document.getElementById('mobile-menu-btn'), mm = document.getElementById('mobile-menu');
   if (mb && mm) mb.addEventListener('click', () => mm.classList.toggle('hidden'));
+</script>
+<script>
+(function(){
+  var btn = document.getElementById('btn-tema');
+  if (!btn) return;
+  function syncIcon() {
+    var isDark = document.documentElement.classList.contains('dark');
+    btn.textContent = isDark ? '☀️' : '🌙';
+    btn.title = isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro';
+  }
+  btn.addEventListener('click', function() {
+    var isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('pt_blog_tema', isDark ? 'escuro' : 'claro'); } catch (e) {}
+    syncIcon();
+  });
+  syncIcon();
+})();
 </script>
 </body></html>
